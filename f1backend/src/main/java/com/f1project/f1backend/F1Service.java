@@ -69,4 +69,17 @@ public class F1Service {
         }
     }
 
+    public RaceResponseDTO getResultsRaces(){
+        try{
+            String jsonRaw = restClient.get()
+                    .uri("https://f1api.dev/api/2026/1/race")
+                    .retrieve()
+                    .body(String.class);
+
+            return objectMapper.readValue(jsonRaw, RaceResponseDTO.class);
+        } catch(Exception e){
+            throw new RuntimeException("Erro ao converter os dados da F1: " + e.getMessage(), e);
+        }
+    }
+
 }

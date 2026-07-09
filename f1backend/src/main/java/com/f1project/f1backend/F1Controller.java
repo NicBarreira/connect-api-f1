@@ -32,5 +32,10 @@ public class F1Controller {
 
         return f1Service.getStandig();
     }
+
+    @GetMapping("/raceresults")
+        public RaceResponseDTO getAllRaces(){
+            return f1Service.getResultsRaces();
+        }
 }
 
